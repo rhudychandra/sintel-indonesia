@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Inventory PT Sinar Telekom Indonesia</title>
+  <link rel="stylesheet" href="/sintel-indonesia/assets/css/style.css">
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand">
+      <div class="logo">ST</div>
+      <h1>PT Sinar Telekom Indonesia</h1>
+    </div>
+    <form id="loginForm">
+      <label>Username
+        <input name="username" required />
+      </label>
+      <label>Password
+        <input name="password" type="password" required />
+      </label>
+      <label>Cabang
+        <select name="branch">
+          <option>TAP Kota Lubuklinggau</option>
+          <option>TAP Musi Rawas</option>
+          <option>TAP Musi Rawas Utara</option>
+          <option>TAP Lahat</option>
+          <option>TAP Kota Pagar Alam</option>
+          <option>TAP Empat Lawang Tebing</option>
+          <option>TAP Empat Lawang Pendopo</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="submit" class="btn primary">Masuk</button>
+      </div>
+    </form>
+    <p class="hint">Login contoh: admin/admin, manager/manager, spv_lubuk/spv123</p>
+  </main>
+  <script src="/sintel-indonesia/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detail Stock Masuk</title>
+  <link rel="stylesheet" href="/sintel-indonesia/assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <h2>PT Sinar Telekom</h2>
+      </div>
+      <div class="user-name"><span class="user-display"></span></div>
+      <nav class="nav">
+        <div class="menu-group">
+          <div class="menu-title">Inventory</div>
+          <a href="/sintel-indonesia/inventory/dashboard/">Dashboard</a>
+          <a href="/sintel-indonesia/inventory/input-stock-masuk/">Input Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-masuk/" class="active">Detail Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/input-penjualan/">Input Penjualan</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-keluar/">Detail Stock Keluar</a>
+          <a href="/sintel-indonesia/inventory/detail-stock/">Detail Stock</a>
+          <a href="/sintel-indonesia/inventory/laporan-penjualan/">Laporan Penjualan</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">Performance Cluster</div>
+          <a href="/sintel-indonesia/performance/outlet-management/">Outlet Management</a>
+          <a href="/sintel-indonesia/performance/sales-management/">Sales Management</a>
+          <a href="/sintel-indonesia/performance/outlet-productive/">Outlet Productive</a>
+          <a href="/sintel-indonesia/performance/outlet-fundamental/">Outlet Fundamental</a>
+          <a href="/sintel-indonesia/performance/management-fee-outlet/">Management Fee Outlet</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">Finance</div>
+          <a href="/sintel-indonesia/finance/setoran-harian/">Setoran Harian</a>
+          <a href="/sintel-indonesia/finance/laporan-setoran-global/">Laporan Setoran Global</a>
+          <a href="/sintel-indonesia/finance/laporan-kas-budget-marketing/">Laporan Kas & Budget Marketing</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">SDM</div>
+          <a href="/sintel-indonesia/sdm/data-karyawan/">Data Karyawan</a>
+          <a href="/sintel-indonesia/sdm/pengajuan-cuti/">Pengajuan Cuti</a>
+          <a href="/sintel-indonesia/sdm/pengajuan-karyawan-baru/">Pengajuan Karyawan Baru</a>
+          <a href="/sintel-indonesia/sdm/pengajuan-karyawan-resign/">Pengajuan Karyawan Resign</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">PT Sinar Telekom Indonesia Info</div>
+          <a href="/sintel-indonesia/pt-info/">Update Perusahaan</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title"><div class="logo">ST</div><h3>Detail Stock Masuk</h3></div>
+        <div class="controls"><button id="accountBtn" class="btn">Akun Saya</button><button id="logoutBtn" class="btn">Logout</button></div>
+      </div>
+
+      <section class="card">
+        <h4>Riwayat Stock Masuk</h4>
+        <table><thead><tr><th>Tanggal</th><th>Cabang</th><th>SKU</th><th>Deskripsi</th><th>Qty</th></tr></thead><tbody id="stockList"></tbody></table>
+      </section>
+
+      <footer>PT Sinar Telekom Indonesia</footer>
+    </main>
+  </div>
+  <script src="/sintel-indonesia/assets/js/app.js"></script>
+</body>
+</html>

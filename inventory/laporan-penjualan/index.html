@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Laporan Penjualan</title>
+  <link rel="stylesheet" href="/sintel-indonesia/assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <h2>PT Sinar Telekom</h2>
+      </div>
+      <div class="user-name"><span class="user-display"></span></div>
+      <nav class="nav">
+        <div class="menu-group">
+          <div class="menu-title">Inventory</div>
+          <a href="/sintel-indonesia/inventory/dashboard/">Dashboard</a>
+          <a href="/sintel-indonesia/inventory/input-stock-masuk/">Input Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-masuk/">Detail Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/input-penjualan/">Input Penjualan</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-keluar/">Detail Stock Keluar</a>
+          <a href="/sintel-indonesia/inventory/detail-stock/">Detail Stock</a>
+          <a href="/sintel-indonesia/inventory/laporan-penjualan/" class="active">Laporan Penjualan</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title"><div class="logo">ST</div><h3>Laporan Penjualan</h3></div>
+        <div class="controls"><button id="accountBtn" class="btn">Akun Saya</button><button id="logoutBtn" class="btn">Logout</button></div>
+      </div>
+
+      <section class="card">
+        <h4>Laporan Penjualan per Cabang</h4>
+        <table><thead><tr><th>Cabang</th><th>Total Penjualan (Rp)</th></tr></thead><tbody id="branchSales"></tbody></table>
+      </section>
+
+      <footer>PT Sinar Telekom Indonesia</footer>
+    </main>
+  </div>
+  <script src="/sintel-indonesia/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const data=JSON.parse(localStorage.getItem('appData')||'{}');
+      const sales=data.sales||[]; const map={};
+      sales.forEach(s=>{map[s.branch]=(map[s.branch]||0)+s.qty*s.price});
+      const tbody=document.getElementById('branchSales'); for(const b in map){const tr=document.createElement('tr');tr.innerHTML=`<td>${b}</td><td>${map[b].toFixed(2)}</td>`;tbody.appendChild(tr)}
+    });
+  </script>
+</body>
+</html>

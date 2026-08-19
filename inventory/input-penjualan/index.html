@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Input Penjualan</title>
+  <link rel="stylesheet" href="/sintel-indonesia/assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <h2>Inventory</h2>
+      </div>
+      <div class="user-name"><span class="user-display"></span></div>
+      <nav class="nav">
+        <a href="/sintel-indonesia/inventory/dashboard/">Dashboard</a>
+        <a href="/sintel-indonesia/inventory/input-stock-masuk/">Input Stock Masuk</a>
+        <a href="/sintel-indonesia/inventory/input-penjualan/" class="active">Input Penjualan</a>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title"><div class="logo">ST</div><h3>Input Penjualan</h3></div>
+        <div class="controls"><button id="accountBtn" class="btn">Akun Saya</button><button id="logoutBtn" class="btn">Logout</button></div>
+      </div>
+
+      <section class="card">
+        <form id="salesForm">
+          <label>Cabang
+            <select name="branch" class="branch-select"></select>
+          </label>
+          <label>SKU
+            <input name="sku" required />
+          </label>
+          <label>Jumlah
+            <input name="qty" type="number" required />
+          </label>
+          <label>Harga Satuan
+            <input name="price" type="number" step="0.01" required />
+          </label>
+          <div style="text-align:right;margin-top:10px"><button class="btn primary">Simpan Penjualan</button></div>
+        </form>
+      </section>
+
+      <section class="card" style="margin-top:12px">
+        <h4>Daftar Penjualan</h4>
+        <table><thead><tr><th>Tanggal</th><th>Cabang</th><th>SKU</th><th>Qty</th><th>Harga</th><th>Total</th></tr></thead><tbody id="salesList"></tbody></table>
+      </section>
+
+      <footer>PT Sinar Telekom Indonesia</footer>
+    </main>
+  </div>
+  <script src="/sintel-indonesia/assets/js/app.js"></script>
+</body>
+</html>

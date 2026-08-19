@@ -1,0 +1,63 @@
+:root{
+  --red:#c8102e;
+  --white:#ffffff;
+  --bg:#fafafa;
+  --muted:#666;
+}
+*{box-sizing:border-box;font-family:Inter,system-ui,Arial,Helvetica,sans-serif}
+body{margin:0;background:var(--bg);color:#111}
+
+/* Login */
+.login-page{display:flex;align-items:center;justify-content:center;height:100vh}
+.login-card{background:var(--white);padding:28px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.08);width:360px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.logo{background:var(--red);color:#fff;width:56px;height:56px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.login-card h1{font-size:18px;margin:0}
+form label{display:block;margin:10px 0;color:var(--muted);font-size:13px}
+input,select{width:100%;padding:10px;border:1px solid #eee;border-radius:8px;font-size:14px;margin-top:6px}
+.actions{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+.btn.primary{background:var(--red);color:var(--white)}
+.hint{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* Layout */
+.app-shell{display:flex;min-height:100vh}
+.sidebar{width:260px;background:var(--red);color:var(--white);padding:18px;display:flex;flex-direction:column}
+.sidebar .brand{margin:0 0 12px 0}
+.sidebar h2{margin:0;font-size:18px}
+.user-name{margin-top:10px;font-size:13px;opacity:.95}
+.nav{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--white);text-decoration:none}
+.nav a.active{font-weight:700;background:transparent}
+.menu-group{margin-top:10px}
+.menu-title{font-size:12px;color:rgba(255,255,255,0.9);font-weight:700;margin:8px 0 6px 0}
+
+.main{flex:1;background:#fff;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.page-title{display:flex;align-items:center;gap:12px}
+.page-title .logo{width:40px;height:40px}
+.controls{display:flex;gap:10px;align-items:center}
+.controls .btn{background:#eee;color:#111;padding:8px 10px}
+
+.card{background:#fff;border:1px solid #f0f0f0;padding:14px;border-radius:10px}
+.form-row{display:flex;gap:8px}
+.form-row > *{flex:1}
+
+footer{padding:10px;color:var(--muted);font-size:13px}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border-bottom:1px solid #f3f3f3;text-align:left}
+
+@media(max-width:800px){.sidebar{display:none}.main{padding:12px}}
+
+/* Floating back to menu button */
+.back-menu-btn{position:fixed;left:18px;bottom:18px;background:var(--red);color:var(--white);padding:8px 12px;border-radius:12px;text-decoration:none;box-shadow:0 8px 20px rgba(200,16,46,.18);z-index:9999;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.back-menu-btn .btn-icon{width:28px;height:28px;background:rgba(255,255,255,0.12);display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:14px}
+.back-menu-btn .btn-text{font-size:14px}
+.back-menu-btn:active{transform:translateY(1px)}
+
+@media (max-width:480px){
+  .back-menu-btn{padding:6px 8px;border-radius:10px}
+  .back-menu-btn .btn-icon{width:22px;height:22px;font-size:12px}
+  .back-menu-btn .btn-text{font-size:12px}
+}

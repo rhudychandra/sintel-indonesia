@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detail Stock</title>
+  <link rel="stylesheet" href="/sintel-indonesia/assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ST</div>
+        <h2>PT Sinar Telekom</h2>
+      </div>
+      <div class="user-name"><span class="user-display"></span></div>
+      <nav class="nav">
+        <div class="menu-group">
+          <div class="menu-title">Inventory</div>
+          <a href="/sintel-indonesia/inventory/dashboard/">Dashboard</a>
+          <a href="/sintel-indonesia/inventory/input-stock-masuk/">Input Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-masuk/">Detail Stock Masuk</a>
+          <a href="/sintel-indonesia/inventory/input-penjualan/">Input Penjualan</a>
+          <a href="/sintel-indonesia/inventory/detail-stock-keluar/">Detail Stock Keluar</a>
+          <a href="/sintel-indonesia/inventory/detail-stock/" class="active">Detail Stock</a>
+          <a href="/sintel-indonesia/inventory/laporan-penjualan/">Laporan Penjualan</a>
+        </div>
+        <div class="menu-group">
+          <div class="menu-title">Performance Cluster</div>
+          <a href="/sintel-indonesia/performance/outlet-management/">Outlet Management</a>
+        </div>
+      </nav>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="page-title"><div class="logo">ST</div><h3>Detail Stock</h3></div>
+        <div class="controls"><button id="accountBtn" class="btn">Akun Saya</button><button id="logoutBtn" class="btn">Logout</button></div>
+      </div>
+
+      <section class="card">
+        <h4>Stok Saat Ini (Perkiraan dari stock masuk - penjualan)</h4>
+        <table><thead><tr><th>Cabang</th><th>SKU</th><th>Qty</th></tr></thead><tbody id="currentStock"></tbody></table>
+      </section>
+
+      <footer>PT Sinar Telekom Indonesia</footer>
+    </main>
+  </div>
+  <script src="/sintel-indonesia/assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      const data = JSON.parse(localStorage.getItem('appData')||'{}');
+      const stocks = data.stocks||[]; const sales = data.sales||[];
+      const map = {};
+      stocks.forEach(s=>{const key=s.branch+'|'+s.sku; map[key]=(map[key]||0)+s.qty});
+      sales.forEach(s=>{const key=s.branch+'|'+s.sku; map[key]=(map[key]||0)-s.qty});
+      const tbody = document.getElementById('currentStock');
+      tbody.innerHTML='';
+      Object.keys(map).forEach(k=>{const [branch,sku]=k.split('|'); const tr=document.createElement('tr'); tr.innerHTML=`<td>${branch}</td><td>${sku}</td><td>${map[k]}</td>`; tbody.appendChild(tr)});
+    });
+  </script>
+</body>
+</html>
